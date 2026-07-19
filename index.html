@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Forever & Always — Our Love Story</title>
+
+<!-- Google Fonts: main site (Playfair Display / Quicksand / Dancing Script)
+     + cinematic intro (Great Vibes / Cormorant Garamond / Poppins) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&family=Quicksand:wght@300;400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/transition.css">
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- CINEMATIC LANDING INTRO — first screen the site opens on      -->
+<!-- ============================================================ -->
+<div id="landing-intro">
+
+  <div id="landing-loader"><div class="loader-blossom">🌸</div></div>
+
+  <div id="scene" class="scene">
+
+    <!-- LAYER 1 — SKY -->
+    <div class="parallax-layer layer-sky" data-depth="0.02">
+      <div class="sun-glow"></div>
+    </div>
+
+    <!-- LAYER 2 — CHERRY BLOSSOM TREES -->
+    <div class="parallax-layer layer-trees" data-depth="0.06">
+      <svg class="tree tree-left" viewBox="0 0 400 600" preserveAspectRatio="xMidYMax meet">
+        <path class="trunk" d="M180,600 C170,480 160,420 150,380 C120,340 90,320 60,300 M150,380 C180,340 210,320 240,300 M165,440 C150,420 130,410 110,400 M170,400 C190,380 210,370 230,360"/>
+        <circle class="canopy" cx="90" cy="260" r="90"/>
+        <circle class="canopy" cx="180" cy="220" r="110"/>
+        <circle class="canopy" cx="250" cy="270" r="80"/>
+        <circle class="canopy soft" cx="150" cy="300" r="70"/>
+      </svg>
+      <svg class="tree tree-right" viewBox="0 0 400 600" preserveAspectRatio="xMidYMax meet">
+        <path class="trunk" d="M220,600 C230,480 240,420 250,380 C280,340 310,320 340,300 M250,380 C220,340 190,320 160,300 M235,440 C250,420 270,410 290,400 M230,400 C210,380 190,370 170,360"/>
+        <circle class="canopy" cx="310" cy="260" r="90"/>
+        <circle class="canopy" cx="220" cy="220" r="110"/>
+        <circle class="canopy" cx="150" cy="270" r="80"/>
+        <circle class="canopy soft" cx="250" cy="300" r="70"/>
+      </svg>
+    </div>
+
+    <!-- LAYER 3 — CANVAS PARTICLES (petals / hearts / sparkles) -->
+    <canvas id="fx-canvas" class="parallax-layer layer-particles" data-depth="0.12"></canvas>
+
+    <!-- LAYER 4 — CHARACTERS -->
+    <div class="parallax-layer layer-characters" data-depth="0.03">
+      <div class="ground-shadow"></div>
+
+      <!-- ============ BOY PUPPET — 6 independent rigged parts ============ -->
+      <svg id="boy" class="character" viewBox="0 0 140 260" width="140" height="260">
+        <defs>
+          <linearGradient id="boyHairGrad" x1="15%" y1="0%" x2="90%" y2="100%">
+            <stop offset="0%" stop-color="#8a5c42"/>
+            <stop offset="45%" stop-color="#6b4331"/>
+            <stop offset="100%" stop-color="#43291c"/>
+          </linearGradient>
+        </defs>
+        <ellipse class="shadow" cx="70" cy="252" rx="38" ry="8"/>
+
+        <!-- RIGHT ARM (holds bouquet, hidden behind back at start) -->
+        <g id="boyArmRight" class="puppet-part">
+          <rect class="skin-arm" x="87" y="96" width="15" height="52" rx="7.5"/>
+          <g id="boyBouquet">
+            <circle class="petal-pink" cx="94" cy="146" r="10"/>
+            <circle class="petal-white" cx="108" cy="142" r="9"/>
+            <circle class="petal-gold" cx="101" cy="156" r="8"/>
+            <rect class="stem" x="90" y="146" width="4" height="30" rx="2"/>
+          </g>
+        </g>
+
+        <!-- LEFT LEG / RIGHT LEG (hip pivot y=150) -->
+        <g id="boyLegLeft" class="puppet-part"><rect class="jeans" x="46" y="150" width="22" height="58" rx="8"/><rect class="shoe" x="42" y="204" width="26" height="14" rx="6"/></g>
+        <g id="boyLegRight" class="puppet-part"><rect class="jeans" x="72" y="150" width="22" height="58" rx="8"/><rect class="shoe" x="72" y="204" width="26" height="14" rx="6"/></g>
+
+        <!-- BODY (torso) -->
+        <g id="boyBody" class="puppet-part"><rect class="shirt" x="40" y="92" width="60" height="66" rx="16"/></g>
+
+        <!-- LEFT ARM (natural swing, shoulder pivot y=96) -->
+        <g id="boyArmLeft" class="puppet-part"><rect class="skin-arm" x="38" y="96" width="15" height="52" rx="7.5"/></g>
+
+        <!-- HEAD (center stays at 70,64) -->
+        <g id="boyHead" class="puppet-part">
+          <circle class="skin" cx="70" cy="64" r="27"/>
+
+          <!-- ONE continuous hair shape, smooth rounded curves, gradient-shaded
+               for volume, generously overlapping the head — nothing sticks out. -->
+          <path class="hair" d="M39,70
+            Q30,20 70,14
+            Q110,20 101,70
+            Q95,50 82,54
+            Q90,36 70,36
+            Q50,36 58,54
+            Q45,50 39,70 Z"/>
+
+          <!-- tapered filled highlight strands (not thin lines) for real dimension -->
+          <path class="hair-strand" d="M46,22 Q52,34 47,48 Q43,35 46,22 Z"/>
+          <path class="hair-strand" d="M62,15 Q66,28 62,42 Q58,29 62,15 Z"/>
+          <path class="hair-strand" d="M80,17 Q85,30 80,44 Q76,31 80,17 Z"/>
+          <path class="hair-strand light" d="M93,24 Q98,36 93,49 Q90,37 93,24 Z"/>
+
+          <circle id="boyCheekL" class="cheek" cx="52" cy="74" r="6.5"/>
+          <circle id="boyCheekR" class="cheek" cx="88" cy="74" r="6.5"/>
+
+          <g class="eye-group">
+            <ellipse class="eye-white" cx="59" cy="65" rx="6" ry="7"/>
+            <circle class="eye-pupil" cx="60" cy="67" r="3.6"/>
+            <circle class="eye-highlight" cx="58" cy="64" r="1.2"/>
+          </g>
+          <g class="eye-group">
+            <ellipse class="eye-white" cx="81" cy="65" rx="6" ry="7"/>
+            <circle class="eye-pupil" cx="80" cy="67" r="3.6"/>
+            <circle class="eye-highlight" cx="78.5" cy="64" r="1.2"/>
+          </g>
+          <path class="brow" d="M53,55 q6,-3 11,-1"/>
+          <path class="brow" d="M76,54 q5,-2 11,1"/>
+
+          <path id="boyMouth" class="mouth" d="M63,82 q7,4 14,0"/>
+        </g>
+      </svg>
+
+      <!-- ============ GIRL PUPPET — 6 independent rigged parts ============ -->
+      <svg id="girl" class="character" viewBox="0 0 140 260" width="140" height="260">
+        <defs>
+          <linearGradient id="girlHairGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stop-color="#6b3f4a"/>
+            <stop offset="45%" stop-color="#4a2e35"/>
+            <stop offset="100%" stop-color="#2e1b21"/>
+          </linearGradient>
+        </defs>
+        <ellipse class="shadow" cx="70" cy="252" rx="38" ry="8"/>
+
+        <!-- RIGHT ARM (reaches for bouquet later) -->
+        <g id="girlArmRight" class="puppet-part"><rect class="skin-arm" x="87" y="96" width="15" height="48" rx="7.5"/></g>
+
+        <!-- LEFT LEG / RIGHT LEG -->
+        <g id="girlLegLeft" class="puppet-part"><rect class="jeans-g" x="46" y="146" width="22" height="62" rx="8"/><rect class="shoe" x="42" y="204" width="26" height="14" rx="6"/></g>
+        <g id="girlLegRight" class="puppet-part"><rect class="jeans-g" x="72" y="146" width="22" height="62" rx="8"/><rect class="shoe" x="72" y="204" width="26" height="14" rx="6"/></g>
+
+        <!-- BODY (torso) -->
+        <g id="girlBody" class="puppet-part"><rect class="top" x="40" y="92" width="60" height="56" rx="16"/></g>
+
+        <!-- LEFT ARM -->
+        <g id="girlArmLeft" class="puppet-part"><rect class="skin-arm" x="38" y="96" width="15" height="46" rx="7.5"/></g>
+
+        <!-- long flowing side locks with a gentle S-wave (natural, not straight),
+             starting well ABOVE where the head cap ends for deep overlap. -->
+        <g id="girlHairL"><path class="hair-g" d="M44,44
+          Q28,70 38,100
+          Q46,120 40,140
+          Q48,150 52,148
+          Q56,120 50,90
+          Q54,65 52,50
+          Q48,46 44,44 Z"/>
+          <path class="hair-g-strand" d="M45,52 Q38,90 42,128 Q38,95 43,55 Z"/></g>
+        <g id="girlHairR"><path class="hair-g" d="M96,44
+          Q112,70 102,100
+          Q94,120 100,140
+          Q92,150 88,148
+          Q84,120 90,90
+          Q86,65 88,50
+          Q92,46 96,44 Z"/>
+          <path class="hair-g-strand" d="M95,52 Q102,90 98,128 Q102,95 97,55 Z"/></g>
+
+        <!-- HEAD (center stays at 70,64) -->
+        <g id="girlHead" class="puppet-part">
+          <circle class="skin" cx="70" cy="64" r="26"/>
+
+          <!-- single continuous cap, smooth rounded curves, deep overlap -->
+          <path class="hair-g-top" d="M39,60
+            Q32,20 70,15
+            Q108,20 101,60
+            Q95,44 82,48
+            Q88,32 70,32
+            Q52,32 58,48
+            Q45,44 39,60 Z"/>
+
+          <!-- tapered filled highlight strands for real dimension -->
+          <path class="hair-strand-g" d="M48,25 Q54,37 49,51 Q45,38 48,25 Z"/>
+          <path class="hair-strand-g" d="M64,17 Q68,30 64,44 Q60,31 64,17 Z"/>
+          <path class="hair-strand-g" d="M79,19 Q84,32 79,46 Q75,33 79,19 Z"/>
+          <path class="hair-strand-g light" d="M91,26 Q96,38 91,51 Q88,39 91,26 Z"/>
+
+          <path class="hair-shine-g" d="M58,20 Q64,30 58,42 Q53,30 58,20 Z"/>
+
+          <circle id="girlCheekL" class="cheek" cx="52" cy="73" r="6.5"/>
+          <circle id="girlCheekR" class="cheek" cx="88" cy="73" r="6.5"/>
+
+          <g id="girlEyes">
+            <g class="eye-group">
+              <ellipse class="eye-white" cx="59" cy="64" rx="6.4" ry="7.6"/>
+              <circle class="eye-pupil" cx="60" cy="66" r="3.9"/>
+              <circle class="eye-highlight" cx="58" cy="63" r="1.3"/>
+            </g>
+            <g class="eye-group">
+              <ellipse class="eye-white" cx="81" cy="64" rx="6.4" ry="7.6"/>
+              <circle class="eye-pupil" cx="80" cy="66" r="3.9"/>
+              <circle class="eye-highlight" cx="78.5" cy="63" r="1.3"/>
+            </g>
+          </g>
+          <path class="lash" d="M53,56 q-3,-3 -5,-5"/>
+          <path class="lash" d="M87,56 q3,-3 5,-5"/>
+
+          <path id="girlMouth" class="mouth" d="M62,81 q8,5 16,0"/>
+        </g>
+      </svg>
+
+      <!-- kiss + heart burst fx anchor points -->
+      <div id="kissFx" class="kiss-fx"></div>
+    </div>
+
+    <!-- CAPTIONS -->
+    <div class="caption-layer">
+      <p id="caption" class="caption"></p>
+    </div>
+
+    <!-- OUTRO -->
+    <div class="outro" id="outro">
+      <p class="script-title">Every Love Story Is Beautiful</p>
+      <p class="script-title gold">But Ours Is My Favorite ❤️</p>
+      <p class="sub-title">Welcome To Our Forever Story</p>
+      <button id="enterBtn" class="cta-button">Enter Our World ❤️</button>
+    </div>
+
+    <button id="skipBtn" class="ghost-btn">Skip ▸</button>
+  </div>
+
+</div>
+
+<!-- Transition veil — soft blossom wash used to mask the hand-off -->
+<div id="transition-veil" aria-hidden="true"></div>
+
+<!-- ============================================================ -->
+<!-- MAIN SITE — everything below is the existing website,         -->
+<!-- unchanged, revealed once the intro finishes                   -->
+<!-- ============================================================ -->
+<div id="site-content">
+
+<!-- ============ CURSOR TRAIL CANVAS ============ -->
+<canvas id="cursor-canvas" aria-hidden="true"></canvas>
+
+<!-- ============ AMBIENT BACKGROUND LAYERS (fixed, behind everything) ============ -->
+<canvas id="petals-canvas" aria-hidden="true"></canvas>
+<div id="hearts-bg" aria-hidden="true"></div>
+<div id="sparkles-bg" aria-hidden="true"></div>
+<div id="butterflies-bg" aria-hidden="true"></div>
+
+<!-- ============ SCROLL PROGRESS BAR ============ -->
+<div id="scroll-progress"><div id="scroll-progress-bar"></div></div>
+
+<!-- ============ TOP CONTROLS (dark mode toggle) ============ -->
+<button id="theme-toggle" aria-label="Toggle evening mode" title="Toggle evening mode">
+  <span class="toggle-icon sun">☀️</span>
+  <span class="toggle-icon moon">🌙</span>
+</button>
+
+<!-- ============ NAV DOTS (section quick-jump) ============ -->
+<nav id="nav-dots" aria-label="Section navigation">
+  <a href="#hero" data-label="Home"><span></span></a>
+  <a href="#timeline" data-label="Our Story"><span></span></a>
+  <a href="#gallery" data-label="Gallery"><span></span></a>
+  <a href="#counter" data-label="Together"><span></span></a>
+  <a href="#notes" data-label="Love Notes"><span></span></a>
+  <a href="#reasons" data-label="Reasons"><span></span></a>
+  <a href="#carousel" data-label="Memories"><span></span></a>
+  <a href="#quotes" data-label="Quotes"><span></span></a>
+  <a href="#surprise" data-label="Surprise"><span></span></a>
+</nav>
+
+<!-- ============ HERO SECTION ============ -->
+<header id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-content glass">
+    <p class="hero-eyebrow">— a little corner of the internet, just for you —</p>
+    <h1 class="hero-title">Every Love Story is Beautiful,<br> But Ours is <span class="script">My Favorite</span> ❤️</h1>
+    <p class="hero-subtitle">A journey of love, memories, laughter, and forever.</p>
+    <a href="#timeline" class="btn-enter">
+      <span>Enter Our Story</span>
+      <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 4v15m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">
+    <span></span>
+    <small>scroll</small>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ TIMELINE SECTION ============ -->
+  <section id="timeline">
+    <div class="section-head">
+      <p class="eyebrow">Hey My Love Dikshita, this is for you</p>
+      <h2>Our Love Story</h2>
+      <p class="section-sub">Every petal that fell, every word we said, brought us here.</p>
+    </div>
+
+    <div class="timeline-wrap">
+      <div class="timeline-vine" aria-hidden="true"></div>
+
+      <!-- Item 1 -->
+      <div class="t-item" data-side="left">
+        <div class="t-card glass">
+          <div class="t-icon">🌸</div>
+          <span class="t-date">Where it began</span>
+          <h3>The Day Everything Started</h3>
+          <div class="t-image-placeholder">
+            <span>📷 photo of the day we met</span>
+          </div>
+          <p>It all started on a simple day when you came to me and asked for my phone number. Even today, I don't know what made you ask for it, but somehow I couldn't say no. I shared my number with you, and from that moment, something changed inside me.</p>
+        </div>
+        <div class="t-dot"><span>🌸</span></div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="t-item" data-side="right">
+        <div class="t-card glass">
+          <div class="t-icon">💬</div>
+          <span class="t-date">The night I'll never forget</span>
+          <h3>Late Night Conversations</h3>
+          <div class="t-image-placeholder">
+            <span>📷 photo or screenshot memory</span>
+          </div>
+          <p>The entire day, I kept thinking about you. I wondered why you asked for my number and secretly waited for a message from you. Then came that night — a night I can never forget. We started talking, and before we knew it, we spent the whole night chatting together.</p>
+        </div>
+        <div class="t-dot"><span>💬</span></div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="t-item" data-side="left">
+        <div class="t-card glass">
+          <div class="t-icon">🎓</div>
+          <span class="t-date">Every day, without fail</span>
+          <h3>College Days</h3>
+          <div class="t-image-placeholder">
+            <span>📷 a college day memory</span>
+          </div>
+          <p>Slowly, you became a special part of my daily life. Every morning, I woke up excited, knowing I would get to see you. I would wait impatiently for my college shift to end just so I could meet you, spend time with you, and see your smile.</p>
+        </div>
+        <div class="t-dot"><span>🎓</span></div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="t-item" data-side="right">
+        <div class="t-card glass">
+          <div class="t-icon">❤️</div>
+          <span class="t-date">22 September</span>
+          <h3>22 September ❤️</h3>
+          <div class="t-image-placeholder">
+            <span>📷 the day we became us</span>
+          </div>
+          <p>And then came the most beautiful day of my life — 22 September, my mother's birthday. On that unforgettable day, we expressed our feelings to each other and became a couple. Words can never fully explain how special that moment was.</p>
+        </div>
+        <div class="t-dot"><span>❤️</span></div>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="t-item" data-side="left">
+        <div class="t-card glass">
+          <div class="t-icon">✨</div>
+          <span class="t-date">And still going</span>
+          <h3>Forever Begins</h3>
+          <div class="t-image-placeholder">
+            <span>📷 us, now</span>
+          </div>
+          <p>From strangers to best friends, from late-night conversations to endless memories, every moment with you has been a beautiful chapter in my story.</p>
+          <p class="t-tagline">❤️ And this is only the beginning of our forever.</p>
+        </div>
+        <div class="t-dot"><span>✨</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ PHOTO GALLERY SECTION ============ -->
+  <section id="gallery">
+    <div class="section-head">
+      <p class="eyebrow">a scrapbook of us</p>
+      <h2>Photo Gallery</h2>
+      <p class="section-sub">Click on any photo to relive the moment.</p>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"><!-- populated by JS --></div>
+  </section>
+
+  <!-- ============ LOVE COUNTER SECTION ============ -->
+  <section id="counter">
+    <div class="counter-card glass">
+      <p class="eyebrow">since the day it all began</p>
+      <h2>We Have Been Together For</h2>
+      <div class="counter-grid">
+        <div class="counter-unit">
+          <span class="counter-num" id="count-days">0000</span>
+          <span class="counter-label">Days</span>
+        </div>
+        <div class="counter-unit">
+          <span class="counter-num" id="count-hours">00</span>
+          <span class="counter-label">Hours</span>
+        </div>
+        <div class="counter-unit">
+          <span class="counter-num" id="count-minutes">00</span>
+          <span class="counter-label">Minutes</span>
+        </div>
+        <div class="counter-unit">
+          <span class="counter-num" id="count-seconds">00</span>
+          <span class="counter-label">Seconds</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOVE NOTES SECTION ============ -->
+  <section id="notes">
+    <div class="section-head">
+      <p class="eyebrow">little things I never say enough</p>
+      <h2>Love Notes</h2>
+      <p class="section-sub">A few letters, just for you.</p>
+    </div>
+    <div class="notes-grid">
+      <div class="note-card">
+        <span class="note-heart">❤️</span>
+        <p>You are the softest place I've ever landed. Thank you for being my home.</p>
+      </div>
+      <div class="note-card">
+        <span class="note-heart">💌</span>
+        <p>Every "good morning" text from you still gives me butterflies. Every single day.</p>
+      </div>
+      <div class="note-card">
+        <span class="note-heart">🌸</span>
+        <p>I didn't know what peace felt like until I found it in your arms.</p>
+      </div>
+      <div class="note-card">
+        <span class="note-heart">💖</span>
+        <p>You make ordinary days feel like little love stories. Thank you for that magic.</p>
+      </div>
+      <div class="note-card">
+        <span class="note-heart">✨</span>
+        <p>If I could choose anyone in any universe, in every timeline, I'd still choose you.</p>
+      </div>
+      <div class="note-card">
+        <span class="note-heart">💞</span>
+        <p>Loving you is the easiest, most beautiful thing I have ever done.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REASONS WHY I LOVE YOU SECTION ============ -->
+  <section id="reasons">
+    <div class="section-head">
+      <p class="eyebrow">a list that keeps growing</p>
+      <h2>Reasons Why I Love You</h2>
+      <p class="section-sub">Hover each card — there's a little more underneath.</p>
+    </div>
+    <div class="reasons-grid">
+      <div class="reason-card">
+        <div class="reason-inner">
+          <div class="reason-front">
+            <span class="reason-icon">😊</span>
+            <h3>Your Smile</h3>
+          </div>
+          <div class="reason-back">
+            <p>It's the first thing I look for, and it still makes my whole day better.</p>
+          </div>
+        </div>
+      </div>
+      <div class="reason-card">
+        <div class="reason-inner">
+          <div class="reason-front">
+            <span class="reason-icon">🤍</span>
+            <h3>Your Kindness</h3>
+          </div>
+          <div class="reason-back">
+            <p>The way you care for everyone around you, gently and without asking for anything back.</p>
+          </div>
+        </div>
+      </div>
+      <div class="reason-card">
+        <div class="reason-inner">
+          <div class="reason-front">
+            <span class="reason-icon">🤝</span>
+            <h3>Your Support</h3>
+          </div>
+          <div class="reason-back">
+            <p>You believe in me even on days I forget to believe in myself.</p>
+          </div>
+        </div>
+      </div>
+      <div class="reason-card">
+        <div class="reason-inner">
+          <div class="reason-front">
+            <span class="reason-icon">😂</span>
+            <h3>Your Laugh</h3>
+          </div>
+          <div class="reason-back">
+            <p>It's my favorite sound in the entire world — loud, real, and contagious.</p>
+          </div>
+        </div>
+      </div>
+      <div class="reason-card">
+        <div class="reason-inner">
+          <div class="reason-front">
+            <span class="reason-icon">💗</span>
+            <h3>Your Beautiful Heart</h3>
+          </div>
+          <div class="reason-back">
+            <p>You love so deeply and so honestly. It's the most beautiful thing about you.</p>
+          </div>
+        </div>
+      </div>
+      <div class="reason-card">
+        <div class="reason-inner">
+          <div class="reason-front">
+            <span class="reason-icon">🌷</span>
+            <h3>Simply, You</h3>
+          </div>
+          <div class="reason-back">
+            <p>Not one thing — just everything you are, all at once.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MEMORY CAROUSEL SECTION ============ -->
+  <section id="carousel">
+    <div class="section-head">
+      <p class="eyebrow">moments worth replaying</p>
+      <h2>Memory Carousel</h2>
+    </div>
+    <div class="carousel-wrap">
+      <button class="carousel-btn prev" id="carousel-prev" aria-label="Previous memory">&#10094;</button>
+      <div class="carousel-track-wrap">
+        <div class="carousel-track" id="carousel-track"><!-- slides injected by JS --></div>
+      </div>
+      <button class="carousel-btn next" id="carousel-next" aria-label="Next memory">&#10095;</button>
+    </div>
+    <div class="carousel-dots" id="carousel-dots"></div>
+  </section>
+
+  <!-- ============ ROMANTIC QUOTES SECTION ============ -->
+  <section id="quotes">
+    <div class="quotes-card">
+      <span class="quote-mark">&#8220;</span>
+      <p id="quote-text" class="quote-text"></p>
+      <span class="quote-cursor">|</span>
+    </div>
+  </section>
+
+  <!-- ============ BIRTHDAY LETTER SECTION ============ -->
+  <section id="surprise">
+    <button id="surprise-btn">
+      <span class="surprise-glow"></span>
+      <span class="surprise-label">💝 Press Me 💝</span>
+    </button>
+  </section>
+
+  <!-- Surprise overlay (hearts burst + confetti + birthday letter) -->
+  <div id="surprise-overlay" aria-hidden="true">
+    <canvas id="confetti-canvas"></canvas>
+    <div id="surprise-message" class="glass letter">
+      <p class="letter-title">Happy Birthday My Love ❤️</p>
+      <div class="letter-body">
+        <p>Out of all the beautiful things in my life, meeting you was the most special one.</p>
+        <p>Thank you for making ordinary days feel magical.</p>
+        <p>Thank you for being my happiness, my peace, and my favorite person.</p>
+        <p>No matter what happens in life, I promise to keep choosing you, supporting you, and loving you.</p>
+        <p>Today is your birthday, but this gift is my way of celebrating the wonderful person you are.</p>
+        <p>I love you more than words can ever explain.</p>
+      </div>
+      <p class="letter-signoff">Happy Birthday, My Princess. 🌸❤️</p>
+      <button id="surprise-close">close, but I mean it forever &#8594;</button>
+    </div>
+  </div>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="footer">
+  <div class="footer-blossoms" aria-hidden="true">🌸 🌸 🌸 🌸 🌸</div>
+  <p class="footer-heart">
+    Made with <span id="footer-heartbeat">❤️</span> for the most special person in my life.
+  </p>
+  <p class="footer-sub">— and every version of me will keep choosing every version of you —</p>
+</footer>
+
+<!-- ============ LIGHTBOX (gallery) ============ -->
+<div id="lightbox" aria-hidden="true">
+  <button id="lightbox-close" aria-label="Close">&times;</button>
+  <button id="lightbox-prev" aria-label="Previous photo">&#10094;</button>
+  <div id="lightbox-content"></div>
+  <button id="lightbox-next" aria-label="Next photo">&#10095;</button>
+</div>
+
+<!-- ============ FLOATING MUSIC PLAYER ============ -->
+<div id="music-player" class="glass">
+  <button id="music-toggle-collapse" aria-label="Toggle player">🎵</button>
+  <div class="player-body">
+    <div class="player-art">
+      <div class="art-disc"><span>🌸</span></div>
+    </div>
+    <div class="player-info">
+      <p class="player-title">Dooron Dooron (Unplugged)</p>
+      <p class="player-artist">Paresh Pahuja</p>
+      <div class="player-progress">
+        <span id="player-current">0:00</span>
+        <input type="range" id="player-seek" value="0" min="0" max="100" step="0.1">
+        <span id="player-duration">0:00</span>
+      </div>
+      <div class="player-controls">
+        <button id="player-play" aria-label="Play">▶</button>
+        <div class="player-volume">
+          <span>🔈</span>
+          <input type="range" id="player-volume" min="0" max="100" value="60">
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Drop an mp3 in the same folder and update the src below to play background music -->
+  <audio id="bg-audio" loop preload="none">
+    <source src="our-song.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+</div><!-- /#site-content -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="js/landing.js"></script>
+<script src="js/main.js"></script>
+<script src="js/transition.js"></script>
+</body>
+</html>

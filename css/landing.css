@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Our Forever Story ❤️ — Cinematic SVG Landing Page
+   ========================================================================== */
+
+:root{
+  --land-pink:      #FFC0CB;
+  --land-rose:      #FFB6C1;
+  --land-white:     #FFFFFF;
+  --land-blush:     #FFD1DC;
+  --land-lavender-white: #FFF0F5;
+  --land-gold:      #FFD700;
+  --land-ink:       #5a3b45;
+
+  --land-font-script: 'Great Vibes', cursive;
+  --land-font-serif:  'Cormorant Garamond', serif;
+  --land-font-body:   'Poppins', sans-serif;
+}
+
+/* Scoped reset — only within the landing intro, so it never leaks into the
+   main site's own box-sizing/button rules (main.css already sets these globally). */
+#landing-intro, #landing-intro *{ box-sizing:border-box; }
+#landing-intro button{ font-family:inherit; cursor:pointer; border:none; background:none; }
+
+/* The intro sits fixed over the whole viewport as its own self-contained
+   "page" until the visitor clicks through into the main site. */
+body.intro-active{ overflow:hidden; height:100%; }
+#landing-intro{
+  position:fixed; inset:0; z-index:9999;
+  width:100vw; height:100vh;
+  background:#fff0f5; font-family:var(--land-font-body);
+}
+
+/* ---------- Loader ---------- */
+#landing-loader{
+  position:fixed; inset:0; z-index:999;
+  background: linear-gradient(160deg,#ffe3ea,#fbe6ff);
+  display:flex; align-items:center; justify-content:center;
+}
+#landing-loader.hidden{ visibility:hidden; pointer-events:none; }
+.loader-blossom{ font-size:54px; }
+
+/* ---------- Scene wrapper ---------- */
+.scene{
+  position:relative; width:100vw; height:100vh; overflow:hidden;
+  perspective: 1000px;
+}
+
+/* ---------- Parallax layers ---------- */
+.parallax-layer{ position:absolute; inset:0; will-change: transform; }
+
+/* Layer 1 — Sky */
+.layer-sky{
+  background: linear-gradient(180deg, #fff0f5 0%, #ffd9e4 30%, #ffc9d8 55%, #f6c6e6 78%, #e9bfe8 100%);
+  z-index:1;
+}
+.sun-glow{
+  position:absolute; left:50%; top:28%; width:46vw; height:46vw; max-width:520px; max-height:520px;
+  transform:translate(-50%,-50%);
+  background: radial-gradient(circle, rgba(255,225,180,.85) 0%, rgba(255,200,190,.4) 45%, transparent 75%);
+  filter: blur(2px);
+}
+
+/* Layer 2 — Trees */
+.layer-trees{ z-index:2; pointer-events:none; }
+.tree{ position:absolute; bottom:-2vh; width:46vw; max-width:520px; height:80vh; }
+.tree-left{ left:-6vw; }
+.tree-right{ right:-6vw; }
+.tree .trunk{ fill:none; stroke:#7a5450; stroke-width:10; stroke-linecap:round; opacity:.55; }
+.tree .canopy{ fill:var(--land-rose); opacity:.55; }
+.tree .canopy.soft{ fill:var(--land-blush); opacity:.4; }
+
+/* Layer 3 — particle canvas */
+.layer-particles{ z-index:3; width:100%; height:100%; pointer-events:none; }
+
+/* Layer 4 — characters */
+.layer-characters{ z-index:4; }
+.ground-shadow{
+  position:absolute; left:0; right:0; bottom:12vh; height:14vh;
+  background: linear-gradient(180deg, rgba(120,60,80,.08), transparent);
+}
+.character{ position:absolute; bottom:14vh; overflow:visible; }
+#boy{ left:-160px; width:120px; }
+#girl{ right:-160px; width:120px; }
+@media (min-width:900px){ #boy{ width:150px; } #girl{ width:150px; } }
+
+.character .shadow{ fill:rgba(0,0,0,.15); }
+.character .hair{ fill:url(#boyHairGrad); stroke:#43291c; stroke-width:0.8; stroke-linejoin:round; }
+.character .hair-strand{ fill:#a9765a; opacity:.5; }
+.character .hair-strand.light{ fill:#c99672; opacity:.4; }
+.character .hair-g,.character .hair-g-top{ fill:url(#girlHairGrad); stroke:#2e1b21; stroke-width:0.8; stroke-linejoin:round; }
+.character .hair-strand-g{ fill:#7a4d57; opacity:.45; }
+.character .hair-strand-g.light{ fill:#966370; opacity:.35; }
+.character .hair-g-strand{ fill:#7a4d57; opacity:.4; }
+.character .hair-shine{ fill:#8a5c42; opacity:.5; }
+.character .hair-shine-g{ fill:#6b3f4a; opacity:.45; }
+.character .skin,.character .skin-arm{ fill:#ffd9b8; stroke:#e8b98e; stroke-width:1; }
+.character .cheek{ fill:#ff8fa3; opacity:0; transition:none; }
+.character .shirt{ fill:#a9d2f2; stroke:#8fb8dc; stroke-width:1; }
+.character .jeans{ fill:#2c3e6b; stroke:#1f2d52; stroke-width:1; }
+.character .top{ fill:#ffb6c1; stroke:#e89aa8; stroke-width:1; }
+.character .jeans-g{ fill:#4a5aa0; stroke:#394680; stroke-width:1; }
+.character .shoe{ fill:#ffffff; stroke:#d8cfcf; stroke-width:1.2; }
+.character .eye-white{ fill:#ffffff; stroke:#d8cfcf; stroke-width:1; }
+.character .eye-pupil{ fill:#3a2418; }
+.character .eye-highlight{ fill:#ffffff; }
+.character .brow, .character .lash{ fill:none; stroke:#5a3826; stroke-width:1.6; stroke-linecap:round; }
+.character .mouth{ fill:none; stroke:#a15060; stroke-width:2; stroke-linecap:round; }
+.character .petal-pink{ fill:#ffb6c1; }
+.character .petal-white{ fill:#fff; }
+.character .petal-gold{ fill:#ffd76b; }
+.character .stem{ fill:#7a9b6e; }
+#boyBouquet{ opacity:0; transform-origin: 94px 150px; }
+
+.kiss-fx{ position:absolute; left:50%; top:38%; font-size:26px; opacity:0; pointer-events:none; z-index:6; transform:translate(-50%,-50%); }
+
+/* ---------- Captions ---------- */
+.caption-layer{ position:absolute; left:0; right:0; bottom:22vh; z-index:8; display:flex; justify-content:center; pointer-events:none; }
+.caption{
+  font-family:var(--land-font-script); font-size:clamp(26px,4.6vw,46px);
+  color:#7a3d4f; text-shadow:0 2px 18px rgba(255,255,255,.8), 0 0 26px rgba(255,182,193,.5);
+  opacity:0; text-align:center; width:90%;
+}
+
+/* ---------- Outro ---------- */
+.outro{
+  position:absolute; inset:0; z-index:12; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:8px; text-align:center; opacity:0; pointer-events:none;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255,240,245,.55), rgba(255,214,224,.75));
+}
+.outro.show{ pointer-events:auto; }
+.script-title{ font-family:var(--land-font-script); font-size:clamp(30px,5.2vw,54px); color:var(--land-ink); }
+.script-title.gold{ color:#c9971f; text-shadow:0 0 24px rgba(255,215,0,.4); }
+.sub-title{ font-family:var(--land-font-serif); font-style:italic; font-size:clamp(15px,2.2vw,20px); color:#8a6472; margin-top:8px; }
+
+.cta-button{
+  margin-top:26px; padding:16px 36px; border-radius:50px;
+  background: linear-gradient(135deg,var(--land-rose),var(--land-pink));
+  color:#5a2a3a; font-weight:600; font-size:15px;
+  box-shadow: 0 10px 30px rgba(255,150,170,.5);
+}
+
+.ghost-btn{
+  position:absolute; bottom:22px; right:24px; z-index:20;
+  font-size:12px; color:#8a6472; letter-spacing:.05em;
+  padding:8px 14px; border-radius:20px; background:rgba(255,255,255,.4);
+  border:1px solid rgba(255,255,255,.6);
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.01ms !important; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width:768px){
+  .caption-layer{ bottom:26vh; }
+  .character{ bottom:16vh; }
+  .cta-button{ padding:14px 28px; font-size:13.5px; }
+}
